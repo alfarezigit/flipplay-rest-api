@@ -178,6 +178,43 @@
           ]
         },
         {
+          "name": "Update User (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Nama User Baru\",\n  \"email\": \"userbaru@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/users/{{userId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('User berhasil diperbarui melalui PUT (200)', function () { pm.response.to.have.status(200); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
           "name": "Lihat Koleksi User",
           "request": {
             "method": "GET",
@@ -226,7 +263,46 @@
           ]
         },
         {
-          "name": "Update Media",
+          "name": "Update Media (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"FlipPlay Postman Collection Test - Updated\",\n  \"type\": \"Movie\",\n  \"genre\": \"Adventure\",\n  \"release_year\": 2025,\n  \"description\": \"Media telah diperbarui sepenuhnya melalui PUT.\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{baseUrl}}/api/media/{{createdMediaId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Media berhasil diperbarui penuh melalui PUT (200)', function () { pm.response.to.have.status(200); });",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('mediaTitle', body.data.title);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update Media (PATCH)",
           "request": {
             "method": "PATCH",
             "header": [

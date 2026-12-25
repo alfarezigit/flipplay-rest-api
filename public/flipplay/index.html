@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b70">
+  <meta name="description" content="Jelajahi film, serial, musik, dan podcast dari creator FlipPlay.">
+  <title>FlipPlay — Jelajahi Konten</title>
+  <script type="module" crossorigin src="/flipplay/assets/index-CNzfMcXA.js"></script>
+  <link rel="modulepreload" crossorigin href="/flipplay/assets/theme-B3704pf6.js">
+  <link rel="modulepreload" crossorigin href="/flipplay/assets/cover-Bo1QKVdY.js">
+  <link rel="stylesheet" crossorigin href="/flipplay/assets/theme-CSaZxWhM.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html" aria-label="FlipPlay beranda"><span class="brand-mark">▶</span>Flip<em>Play</em></a>
+      <nav class="nav-actions" data-auth-nav aria-label="Akun"></nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow">Film · Serial · Musik · Podcast</p>
+          <h1>Temukan<br><span>favorit berikutnya.</span></h1>
+          <p>Jelajahi film dan serial untuk ditonton, musik untuk didengarkan, serta podcast untuk menemani harimu. Simpan pilihanmu di Koleksi Saya.</p>
+          <a class="button" href="#koleksi">Jelajahi katalog <span aria-hidden="true">↘</span></a>
+          <div class="hero-proof"><span class="hero-proof-mark">01</span><span>Karya dari creator komunitas FlipPlay.</span></div>
+        </div>
+        <div class="hero-visual">
+          <img src="/flipplay/assets/city-BdNQ6foo.jpg" alt="Pemandangan kota malam sebagai cover pilihan FlipPlay">
+          <div class="hero-visual-caption"><span>KATALOG FLIPPLAY</span><strong>Film, serial, musik, podcast.</strong></div>
+        </div>
+      </div>
+    </section>
+    <section class="container section" id="koleksi">
+      <div class="section-heading">
+        <div><p class="eyebrow">KATALOG</p><h2>Jelajahi koleksi FlipPlay</h2><p>Film, serial, musik, dan podcast dari creator komunitas.</p></div>
+        <span id="results-count" class="results-count">Memuat konten</span>
+      </div>
+      <div class="catalog-toolbar">
+        <div id="category-filters" class="category-filters" aria-label="Filter jenis konten">
+          <button class="filter-chip is-active" type="button" data-type-filter="all" aria-pressed="true">Semua</button>
+        </div>
+        <label class="search-control"><span class="visually-hidden">Cari konten</span><span class="search-symbol" aria-hidden="true">⌕</span><input id="search-input" class="search-input" type="search" placeholder="Cari judul atau genre..." autocomplete="off"></label>
+      </div>
+      <div id="loading-state" class="state-card loading" role="status"><span class="spinner" aria-hidden="true"></span>Memuat koleksi...</div>
+      <div id="error-state" class="state-card" role="alert" hidden><h2>Tidak dapat memuat konten</h2><p data-error-message>Periksa koneksi ke API.</p><button id="retry-btn" class="button button-primary" type="button" style="margin-top:16px">Coba lagi</button></div>
+      <div id="media-grid" class="media-grid" aria-live="polite"></div>
+    </section>
+    <section class="container section user-collection-section" id="my-collection" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">RUANG PRIBADI</p><h2>Koleksi Saya</h2><p>Konten yang Anda simpan dari feed FlipPlay.</p></div>
+      </div>
+      <p id="collection-feedback" class="collection-feedback" role="status" aria-live="polite"></p>
+      <div id="my-collection-loading" class="state-card loading" role="status"><span class="spinner" aria-hidden="true"></span>Memuat koleksi Anda...</div>
+      <div id="my-collection-error" class="state-card" role="alert" hidden><h2>Koleksi tidak dapat dimuat</h2><p data-collection-error-message>Periksa koneksi ke API.</p><button id="retry-collection-btn" class="button button-primary" type="button" style="margin-top:16px">Coba lagi</button></div>
+      <div id="my-collection-grid" class="media-grid" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container">FlipPlay · Pemrograman Web Modul 6 · Laboratorium Informatika UMM<br>API: <a data-api-link href="#" target="_blank" rel="noopener noreferrer">Memuat URL API...</a></div></footer>
+</body>
+</html>

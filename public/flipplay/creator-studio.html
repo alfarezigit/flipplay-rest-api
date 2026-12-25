@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b70">
+  <title>Creator Studio | FlipPlay</title>
+  <script type="module" crossorigin src="/flipplay/assets/creator-studio-BXwECFR5.js"></script>
+  <link rel="modulepreload" crossorigin href="/flipplay/assets/theme-B3704pf6.js">
+  <link rel="modulepreload" crossorigin href="/flipplay/assets/cover-Bo1QKVdY.js">
+  <link rel="stylesheet" crossorigin href="/flipplay/assets/theme-CSaZxWhM.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav-row"><a class="brand" href="index.html"><span class="brand-mark">▶</span>Flip<em>Play</em></a><nav class="nav-actions"><a class="button button-outline" href="index.html">Lihat Feed</a><button class="button button-primary" type="button" data-logout>Logout</button><button class="button button-outline" type="button" data-theme-toggle></button></nav></div></header>
+  <main class="container studio-layout">
+    <section>
+      <p class="eyebrow">Ruang kreator</p><h1 class="studio-heading">Creator Studio</h1><p class="studio-subtitle">Tambah dan kelola media yang Anda publikasikan.</p>
+      <form id="content-form" class="form-panel form-stack" novalidate>
+        <input type="hidden" name="id">
+        <div class="form-field"><label for="title">Judul</label><input class="form-control" id="title" name="title" maxlength="255" required><span class="field-error" data-error-for="title"></span></div>
+        <div class="form-field"><label for="type">Jenis media</label><input class="form-control" id="type" name="type" maxlength="255" placeholder="Anime, Film, Serial..." required><span class="field-error" data-error-for="type"></span></div>
+        <div class="form-field"><label for="genre">Genre</label><input class="form-control" id="genre" name="genre" maxlength="255" placeholder="Aksi, Drama..." required><span class="field-error" data-error-for="genre"></span></div>
+        <div class="form-field"><label for="release_year">Tahun rilis</label><input class="form-control" id="release_year" name="release_year" type="number" step="1" required><span class="field-error" data-error-for="release_year"></span></div>
+        <div class="form-field"><label for="description">Deskripsi</label><textarea class="form-control" id="description" name="description" rows="4"></textarea><span class="field-error" data-error-for="description"></span></div>
+        <div class="form-field"><label for="file">Cover (JPG, PNG, WEBP; maks. 2 MB)</label><input class="form-control" id="file" name="file" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required><span class="field-error" data-error-for="file"></span></div>
+        <p class="form-feedback" id="form-feedback" role="alert"></p>
+        <button class="button button-primary" type="submit">Tambah Konten</button><button class="button button-outline" id="cancel-edit" type="button" hidden>Batal Edit</button>
+      </form>
+    </section>
+    <section><h2 class="studio-heading">Konten Saya</h2><p class="studio-subtitle">Daftar konten yang dikelola akun creator ini.</p><div id="creator-content-list" class="creator-list" aria-live="polite"></div></section>
+  </main>
+  <footer class="site-footer"><div class="container">File cover disimpan melalui API FlipPlay dan ditampilkan dari URL respons API.</div></footer>
+</body>
+</html>

@@ -1,53 +1,222 @@
-# FlipPlay REST API
+<div align="center">
 
-FlipPlay REST API adalah layanan katalog film dan serial serta koleksi media pribadi pengguna. Proyek ini menggunakan Laravel 12, Eloquent, dan Laravel API Resources.
+# FlipPlay — REST API & Frontend
 
-## Menjalankan aplikasi
+**Aplikasi Web Katalog Film & Serial dengan Manajemen Koleksi Pribadi dan Creator Studio**
 
-Pastikan PHP 8.2 atau lebih baru, Composer, MySQL, dan ekstensi `pdo_mysql` aktif. Dari root project jalankan:
+![Laravel](https://img.shields.io/badge/Laravel-12-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![JWT Auth](https://img.shields.io/badge/Auth-JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES%20Modules-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
+</div>
+
+---
+
+## 1. Deskripsi Proyek
+
+**FlipPlay** adalah aplikasi web katalog film dan serial beserta pengelolaan koleksi media pribadi pengguna yang dikembangkan selama Praktikum Pemrograman Web.
+
+Proyek ini terdiri dari dua bagian utama yang terintegrasi:
+- **Backend (REST API):** Dibangun menggunakan **Laravel 12**, **Eloquent ORM**, **Laravel API Resources**, dan autentikasi **JWT (`tymon/jwt-auth`)** dengan pembagian hak akses berbasis role (`user` dan `creator`).
+- **Frontend:** Dibangun menggunakan **HTML**, **CSS modern** (mendukung tema terang/gelap), dan **JavaScript Vanilla (ES Modules)** dengan bundler **Vite 7** yang terhubung langsung ke REST API backend.
+
+---
+
+## 2. Daftar Fitur & Cara Penggunaan
+
+### A. Autentikasi & Manajemen Akun (JWT)
+- **Fitur:** Registrasi akun baru (`user`), login menggunakan email & password untuk mendapatkan token JWT, melihat profil aktif, serta logout.
+- **Cara Penggunaan (UI):**
+  1. Buka halaman **Register** (`register.html`) untuk mendaftar akun baru, lalu lanjutkan ke halaman **Login** (`login.html`).
+  2. Atau langsung login di `login.html` menggunakan akun demo yang tersedia. Setelah berhasil, token JWT dan role pengguna otomatis tersimpan di browser.
+  3. Klik tombol **Logout** di bilah navigasi untuk keluar dan menghapus sesi token.
+
+### B. Katalog & Pencarian Media Publik
+- **Fitur:** Menampilkan daftar seluruh film/serial yang tersedia beserta cover, tipe, genre, tahun rilis, dan deskripsi; serta fitur pencarian media.
+- **Cara Penggunaan (UI):**
+  1. Buka halaman utama (`index.html`) — katalog dapat dilihat langsung tanpa perlu login.
+  2. Gunakan kolom pencarian untuk memfilter media berdasarkan kata kunci judul (`?title=...` atau `?search=...`).
+
+### C. Koleksi Media Pribadi (Khusus Role `user`)
+- **Fitur:** Pengguna dengan role `user` dapat menyimpan media favorit ke koleksi pribadi, melihat daftar koleksi sendiri, dan menghapus media dari koleksi.
+- **Cara Penggunaan (UI):**
+  1. Login menggunakan akun dengan role `user` (contoh: `user@mail.com` / `password123`).
+  2. Pada halaman utama (`index.html`), klik tombol **Simpan / Tambah ke Koleksi** pada kartu media yang diinginkan.
+  3. Buka bagian/daftar **Koleksi Saya** untuk melihat daftar media yang sudah disimpan, atau klik **Hapus dari Koleksi** untuk mengeluarkannya.
+
+### D. Creator Studio & Upload Cover (Khusus Role `creator`)
+- **Fitur:** Pengguna dengan role `creator` memiliki halaman khusus untuk mengelola konten miliknya sendiri (Create, Read, Update, Delete) beserta upload gambar cover (`jpg`, `jpeg`, `png`, `webp`, maksimal 2 MB). Creator tidak dapat mengubah/menghapus konten milik creator lain.
+- **Cara Penggunaan (UI):**
+  1. Login menggunakan akun dengan role `creator` (contoh: `creator@mail.com` / `password123` atau `admin@flipplay.com` / `password123`).
+  2. Masuk ke halaman **Creator Studio** (`creator-studio.html`).
+  3. **Tambah Media:** Isi form judul, tipe, genre, tahun rilis, deskripsi, dan pilih file gambar cover, lalu simpan.
+  4. **Edit Media:** Pilih media milik sendiri dari daftar, perbarui data atau unggah cover baru, lalu simpan perubahan.
+  5. **Hapus Media:** Klik tombol hapus pada media milik sendiri yang ingin dihapus.
+
+> [!NOTE]
+> Data media awal dari seeder tidak menyertakan file upload fisik, sehingga frontend menampilkan gambar fallback dari `assets/covers/`. Media yang diunggah melalui Creator Studio akan menggunakan file cover asli dari storage Laravel.
+
+### E. Tema Terang / Gelap (Light / Dark Mode)
+- **Fitur:** Pengaturan tampilan tema terang dan gelap yang tersimpan di browser (`localStorage`).
+- **Cara Penggunaan:** Klik tombol pengubah tema pada bilah navigasi di halaman mana saja.
+
+---
+
+## 3. Akun Demo (Seeder)
+
+Menjalankan seeder akan membuat akun demo berikut (seluruh password: `password123`):
+
+| Nama | Email | Password | Role |
+| :--- | :--- | :--- | :--- |
+| Admin FlipPlay | `admin@flipplay.com` | `password123` | `creator` |
+| Demo User | `user@mail.com` | `password123` | `user` |
+| Demo Creator | `creator@mail.com` | `password123` | `creator` |
+
+> [!TIP]
+> Registrasi publik (`/api/auth/register`) selalu menetapkan role sebagai `user` di sisi server. Akun `creator` dibuat melalui seeder atau proses administrasi.
+
+---
+
+## 4. Instalasi, Konfigurasi, dan Cara Menjalankan Proyek
+
+### Prasyarat
+- **Backend:** PHP `>= 8.2`, Composer, MySQL (atau SQLite), dan ekstensi PHP `pdo_mysql` / `pdo_sqlite`.
+- **Frontend:** Node.js `20.19+` atau `22.12+` dan npm (untuk Vite 7).
+
+### Langkah 1 — Instalasi & Konfigurasi Backend (Laravel)
+
+1. Masuk ke root folder proyek, lalu install dependency PHP dan salin file konfigurasi `.env`:
+   ```powershell
+   composer install
+   Copy-Item .env.example .env
+   ```
+
+2. Sesuaikan konfigurasi database di file `.env` (contoh untuk MySQL):
+   ```dotenv
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=flipplay_api
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+   FRONTEND_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+   VITE_API_BASE_URL=http://127.0.0.1:8000/api
+   ```
+
+3. Buat database, generate key & JWT secret, jalankan migrasi + seeder, dan buat storage link:
+   ```powershell
+   php -r "(new PDO('mysql:host=127.0.0.1;port=3306', 'root', ''))->exec('CREATE DATABASE IF NOT EXISTS flipplay_api');"
+   php artisan key:generate
+   php artisan jwt:secret
+   php artisan config:clear
+   php artisan migrate --seed
+   php artisan storage:link
+   ```
+   *(Gunakan `php artisan migrate:fresh --seed` hanya jika ingin mereset seluruh tabel dari awal).*
+
+4. Jalankan server backend Laravel:
+   ```powershell
+   php artisan serve --host=127.0.0.1 --port=8000
+   ```
+   Backend akan aktif di `http://127.0.0.1:8000`.
+
+<details>
+<summary>Alternatif: Menjalankan Backend dengan SQLite Demo (tanpa MySQL)</summary>
+
+Jika MySQL belum berjalan, jalankan perintah berikut di terminal PowerShell yang sama:
 ```powershell
-composer install
-Copy-Item .env.example .env
+$databasePath = Join-Path (Get-Location) 'database\flipplay-demo.sqlite'
+if (-not (Test-Path -LiteralPath $databasePath)) {
+  New-Item -ItemType File -Path $databasePath | Out-Null
+}
+$env:DB_CONNECTION = 'sqlite'
+$env:DB_DATABASE = $databasePath
+php artisan migrate --seed --no-interaction
+php artisan serve --host=127.0.0.1 --port=8000
 ```
+</details>
 
-Atur konfigurasi database di `.env`:
+### Langkah 2 — Instalasi & Menjalankan Frontend (Vite)
 
-```dotenv
-DB_CONNECTION=mysql
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_DATABASE=flipplay_api
-DB_USERNAME=root
-DB_PASSWORD=
+1. Pastikan backend sudah berjalan di `http://127.0.0.1:8000`.
+2. Buka terminal baru di root folder proyek, install dependency npm, lalu jalankan dev server frontend:
+   ```powershell
+   npm install
+   npm run frontend:dev -- --host 127.0.0.1
+   ```
+3. Buka URL yang ditampilkan Vite di browser (umumnya `http://127.0.0.1:5173`).
+
+> [!IMPORTANT]
+> **Build Produksi / Laragon:**
+> Untuk mem-build frontend ke folder `public/flipplay/` agar dapat diakses langsung melalui server Laravel (`/flipplay/`), jalankan:
+> ```powershell
+> npm run frontend:build
+> ```
+> Jika menggunakan Laragon dengan virtual host yang mengarah ke folder `public` Laravel (misalnya `http://flipplay.localhost`), route utama akan otomatis mengarahkan ke `/flipplay/`.
+
+---
+
+## 5. Daftar Endpoint REST API
+
+Gunakan header `Authorization: Bearer <token>` untuk endpoint yang memerlukan autentikasi.
+
+| Method | Endpoint | Akses | Keterangan |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/api/auth/register` | Publik | Registrasi akun `user` baru |
+| `POST` | `/api/auth/login` | Publik | Login dan mendapatkan JWT token |
+| `POST` | `/api/auth/logout` | Auth | Logout dan invalidasi token |
+| `GET` | `/api/me` atau `/api/auth/me` | Auth | Profil pengguna yang sedang login |
+| `GET` | `/api/media` | Publik | Daftar & pencarian media (`?title=...` / `?search=...`) |
+| `GET` | `/api/media/{media}` | Publik | Detail media dan daftar kolektornya |
+| `GET` | `/api/me/collection` | `user` | Melihat daftar koleksi pribadi |
+| `POST` | `/api/me/collection` | `user` | Menambahkan media ke koleksi pribadi |
+| `DELETE` | `/api/me/collection/{media}` | `user` | Menghapus media dari koleksi pribadi |
+| `GET` | `/api/creator/media` | `creator` | Daftar media milik creator aktif |
+| `POST` | `/api/creator/media` | `creator` | Tambah media baru + upload cover (`file`) |
+| `GET` | `/api/creator/media/{media}` | `creator` | Detail media milik creator aktif |
+| `PUT/PATCH` | `/api/creator/media/{media}` | `creator` | Update data / cover media milik sendiri |
+| `DELETE` | `/api/creator/media/{media}` | `creator` | Hapus media milik sendiri |
+| `GET` | `/api/users` | Publik | Daftar user dan koleksinya |
+| `GET` | `/api/users/{user}` | Publik | Detail user dan koleksinya |
+| `POST` | `/api/users/{user}/collection` | Auth | Tambah media (`media_id`) ke koleksi sendiri |
+| `DELETE` | `/api/users/{user}/collection/{media}` | Auth | Hapus media dari koleksi sendiri |
+
+---
+
+## 6. Pengujian (Testing & Postman)
+
+- **Automated Test (PHPUnit):**
+  ```powershell
+  php artisan test
+  ```
+- **Postman:**
+  Impor file [`flipplay_api_collection.json`](./flipplay_api_collection.json) atau [`FlipPlay_Demo_Modul_5.postman_collection.json`](./FlipPlay_Demo_Modul_5.postman_collection.json) ke Postman. Dokumentasi detail API tersedia di [`API_DOCUMENTATION.md`](./API_DOCUMENTATION.md) dan panduan demo di [`POSTMAN_DEMO_MODUL_5.md`](./POSTMAN_DEMO_MODUL_5.md).
+
+---
+
+## 7. Struktur Direktori Utama
+
+```text
+app/Http/Controllers/   # AuthController, MediaController, CreatorMediaController, UserController
+database/               # Migrations dan Seeders (DemoAccountsSeeder, MediaSeeder)
+routes/api.php          # Definisi endpoint REST API
+assets/
+  css/style.css         # Styling UI & tema terang/gelap
+  js/
+    api.js              # apiFetch, JWT, dan pemetaan error API
+    auth.js             # login/register, logout, route guard, navigasi
+    auth-page.js        # handler form login dan registrasi
+    config.js           # URL API dan konfigurasi runtime
+    cover.js            # URL cover dan gambar fallback konten
+    creator.js          # CRUD dan upload multipart untuk Creator Studio
+    main.js             # feed publik, koleksi user, pencarian
+  covers/               # Foto cover fallback untuk konten seed
+index.html              # Halaman katalog publik & koleksi user
+login.html              # Halaman login
+register.html           # Halaman registrasi
+creator-studio.html     # Halaman Creator Studio (khusus role creator)
+vite.frontend.config.js # Konfigurasi Vite frontend (output: public/flipplay)
 ```
-
-Buat database dan jalankan migrasi serta seeder:
-
-```powershell
-php -r "(new PDO('mysql:host=127.0.0.1;port=3306', 'root', ''))->exec('CREATE DATABASE IF NOT EXISTS flipplay_api');"
-php artisan key:generate
-php artisan config:clear
-php artisan migrate:fresh --seed
-php artisan serve
-```
-
-`migrate:fresh` menghapus tabel yang sudah ada pada database yang dikonfigurasi sebelum menjalankan migrasi. Server berjalan di `http://127.0.0.1:8000`. Seeder membuat tiga user dan sepuluh media contoh, termasuk media `Inception` dengan ID 1.
-
-Jalankan pengujian dengan `php artisan test`.
-
-## Endpoint
-
-| Method | Path | Keterangan |
-| --- | --- | --- |
-| GET | `/api/media?title=...` atau `/api/media?search=...` | Daftar dan pencarian media |
-| POST | `/api/media` | Tambah media |
-| GET | `/api/media/{media}` | Detail media dan kolektornya |
-| PUT/PATCH | `/api/media/{media}` | Perbarui media |
-| DELETE | `/api/media/{media}` | Hapus media |
-| GET | `/api/users` | Daftar user dan koleksi |
-| GET | `/api/users/{user}` | Detail user dan koleksi |
-| POST | `/api/users/{user}/collection` | Tambahkan media (`media_id`) ke koleksi |
-| DELETE | `/api/users/{user}/collection/{media}` | Hapus media dari koleksi |
-
-Validasi menghasilkan HTTP 422, penambahan media yang sudah ada pada koleksi menghasilkan HTTP 409, dan resource yang tidak ditemukan menghasilkan HTTP 404. Import `FlipPlay_API.postman_collection.json` ke Postman untuk skenario happy path dan failure path.

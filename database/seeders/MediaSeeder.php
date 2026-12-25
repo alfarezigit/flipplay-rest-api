@@ -3,12 +3,15 @@
 namespace Database\Seeders;
 
 use App\Models\Media;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class MediaSeeder extends Seeder
 {
     public function run(): void
     {
+        $creator = User::where('email', 'creator@mail.com')->firstOrFail();
+
         $media = [
             [
                 'title' => 'Inception',
@@ -83,7 +86,10 @@ class MediaSeeder extends Seeder
         ];
 
         foreach ($media as $item) {
-            Media::factory()->create($item);
+            Media::updateOrCreate(
+                ['title' => $item['title']],
+                $item + ['user_id' => $creator->id]
+            );
         }
     }
 }

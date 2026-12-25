@@ -34,6 +34,7 @@ class StoreMediaRequest extends FormRequest
             'genre' => [...$required, 'string', 'max:255'],
             'release_year' => [...$required, 'integer'],
             'description' => [$isPatch ? 'sometimes' : 'nullable', 'nullable', 'string'],
+            'file' => ['sometimes', 'file', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 

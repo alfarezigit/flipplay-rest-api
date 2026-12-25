@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123b70">
+  <title>Registrasi | FlipPlay</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="container nav-row"><a class="brand" href="index.html"><span class="brand-mark">▶</span>Flip<em>Play</em></a><nav class="nav-actions"><a class="button button-outline" href="login.html">Login</a><button class="button button-outline" type="button" data-theme-toggle></button></nav></div></header>
+  <main class="container auth-wrap"><section class="form-panel">
+    <p class="eyebrow">Mulai sekarang</p><h1>Buat akun FlipPlay</h1><p class="form-intro">Buat akun user untuk menjelajahi dan menyimpan konten favorit.</p>
+    <form class="form-stack" data-auth-form="register" novalidate>
+      <div class="form-field"><label for="name">Nama</label><input class="form-control" id="name" name="name" autocomplete="name" maxlength="255" required><span class="field-error" data-error-for="name"></span></div>
+      <div class="form-field"><label for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="255" required><span class="field-error" data-error-for="email"></span></div>
+      <div class="form-field"><label for="password">Password (minimal 8 karakter)</label><input class="form-control" id="password" name="password" type="password" autocomplete="new-password" minlength="8" required><span class="field-error" data-error-for="password"></span></div>
+      <p class="form-feedback" data-form-feedback role="alert"></p><button class="button button-primary" type="submit">Daftar</button>
+    </form>
+    <p class="form-footnote">Sudah punya akun? <a href="login.html">Login</a></p>
+  </section></main>
+  <footer class="site-footer"><div class="container">FlipPlay · Pemrograman Web Modul 6 · UMM</div></footer>
+  <script type="module" src="./assets/js/auth-page.js"></script>
+</body>
+</html>

@@ -46,14 +46,15 @@ Proyek ini terdiri dari dua bagian utama yang terintegrasi:
   2. Pada halaman utama (`index.html`), klik tombol **Simpan / Tambah ke Koleksi** pada kartu media yang diinginkan.
   3. Buka bagian/daftar **Koleksi Saya** untuk melihat daftar media yang sudah disimpan, atau klik **Hapus dari Koleksi** untuk mengeluarkannya.
 
-### D. Creator Studio & Upload Cover (Khusus Role `creator`)
-- **Fitur:** Pengguna dengan role `creator` memiliki halaman khusus untuk mengelola konten miliknya sendiri (Create, Read, Update, Delete) beserta upload gambar cover (`jpg`, `jpeg`, `png`, `webp`, maksimal 2 MB). Creator tidak dapat mengubah/menghapus konten milik creator lain.
+### D. Creator Studio, Upload Cover & Koleksi Semua User (Khusus Role `creator`)
+- **Fitur:** Pengguna dengan role `creator` memiliki halaman khusus untuk mengelola konten miliknya sendiri (Create, Read, Update, Delete) beserta upload gambar cover (`jpg`, `jpeg`, `png`, `webp`, maksimal 2 MB), indikator **loading 7 detik** saat upload/update, **pop-up konfirmasi hapus di dalam web**, serta bagian **Koleksi Semua User** untuk memantau media yang disimpan oleh tiap pengguna. Creator tidak dapat mengubah/menghapus konten milik creator lain.
 - **Cara Penggunaan (UI):**
   1. Login menggunakan akun dengan role `creator` (contoh: `creator@mail.com` / `password123` atau `admin@flipplay.com` / `password123`).
   2. Masuk ke halaman **Creator Studio** (`creator-studio.html`).
-  3. **Tambah Media:** Isi form judul, tipe, genre, tahun rilis, deskripsi, dan pilih file gambar cover, lalu simpan.
-  4. **Edit Media:** Pilih media milik sendiri dari daftar, perbarui data atau unggah cover baru, lalu simpan perubahan.
-  5. **Hapus Media:** Klik tombol hapus pada media milik sendiri yang ingin dihapus.
+  3. **Tambah Media:** Isi form judul, tipe, genre, tahun rilis, deskripsi, dan pilih file gambar cover, lalu klik **Tambah Konten** (akan tampil overlay loading 7 detik hingga proses selesai).
+  4. **Edit Media:** Pilih media milik sendiri dari daftar, perbarui data atau unggah cover baru, lalu klik **Simpan Perubahan** (akan tampil overlay loading 7 detik).
+  5. **Hapus Media:** Klik tombol **Hapus**, lalu konfirmasi melalui **pop-up modal di dalam halaman** (**Ya, Hapus** / **Batal**).
+  6. **Lihat Koleksi Semua User:** Gulir ke bagian **Koleksi Semua User** di bawah daftar konten untuk melihat daftar media yang disimpan oleh masing-masing akun `user`.
 
 > [!NOTE]
 > Data media awal dari seeder tidak menyertakan file upload fisik, sehingga frontend menampilkan gambar fallback dari `assets/covers/`. Media yang diunggah melalui Creator Studio akan menggunakan file cover asli dari storage Laravel.

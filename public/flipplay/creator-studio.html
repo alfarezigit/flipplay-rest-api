@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b70">
   <title>Creator Studio | FlipPlay</title>
-  <script type="module" crossorigin src="/flipplay/assets/creator-studio-BXwECFR5.js"></script>
-  <link rel="modulepreload" crossorigin href="/flipplay/assets/theme-B3704pf6.js">
-  <link rel="modulepreload" crossorigin href="/flipplay/assets/cover-Bo1QKVdY.js">
-  <link rel="stylesheet" crossorigin href="/flipplay/assets/theme-CSaZxWhM.css">
+  <script type="module" crossorigin src="/flipplay/assets/creator-studio-CIVmVzzw.js"></script>
+  <link rel="modulepreload" crossorigin href="/flipplay/assets/theme-CDJfDhvG.js">
+  <link rel="modulepreload" crossorigin href="/flipplay/assets/cover-BMdZzodh.js">
+  <link rel="stylesheet" crossorigin href="/flipplay/assets/theme-DoxN3xcv.css">
 </head>
 <body>
   <header class="site-header"><div class="container nav-row"><a class="brand" href="index.html"><span class="brand-mark">▶</span>Flip<em>Play</em></a><nav class="nav-actions"><a class="button button-outline" href="index.html">Lihat Feed</a><button class="button button-primary" type="button" data-logout>Logout</button><button class="button button-outline" type="button" data-theme-toggle></button></nav></div></header>
@@ -29,6 +29,13 @@
     </section>
     <section><h2 class="studio-heading">Konten Saya</h2><p class="studio-subtitle">Daftar konten yang dikelola akun creator ini.</p><div id="creator-content-list" class="creator-list" aria-live="polite"></div></section>
   </main>
+  <section class="container section user-collection-section" id="all-user-collections">
+    <div class="section-heading">
+      <div><p class="eyebrow">KOLEKSI PENGGUNA</p><h2>Koleksi Semua User</h2><p>Daftar media yang disimpan oleh masing-masing pengguna.</p></div>
+      <span id="user-collections-count" class="results-count">Memuat...</span>
+    </div>
+    <div id="user-collections-list" class="user-collections-grid" aria-live="polite"></div>
+  </section>
   <footer class="site-footer"><div class="container">File cover disimpan melalui API FlipPlay dan ditampilkan dari URL respons API.</div></footer>
 </body>
 </html>

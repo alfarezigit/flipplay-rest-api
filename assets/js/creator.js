@@ -13,7 +13,7 @@ if (protectCreatorPage()) {
   const userCollectionsList = document.querySelector('#user-collections-list');
   const userCollectionsCount = document.querySelector('#user-collections-count');
   const fileInput = form.elements.file;
-  const UPLOAD_LOADING_MS = 7000;
+  const UPLOAD_LOADING_MS = 3000;
   let content = [];
 
   bindLogoutButtons();

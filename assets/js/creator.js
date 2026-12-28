@@ -1,9 +1,10 @@
 import { ApiError, apiFetch, responseData } from './api.js';
-import { bindLogoutButtons, protectCreatorPage } from './auth.js';
+import { bindLogoutButtons, initNavToggle, protectCreatorPage } from './auth.js';
 import { escapeHtml, fallbackCoverUrl, resolveCoverUrl, watchCoverImages } from './cover.js';
 import { initTheme } from './theme.js';
 
 initTheme();
+initNavToggle();
 if (protectCreatorPage()) {
   const form = document.querySelector('#content-form');
   const list = document.querySelector('#creator-content-list');

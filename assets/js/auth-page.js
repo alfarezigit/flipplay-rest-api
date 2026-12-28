@@ -1,5 +1,5 @@
 import { ApiError } from './api.js';
-import { loginAccount, registerAccount, showFieldErrors, consumeNotice } from './auth.js';
+import { loginAccount, registerAccount, showFieldErrors, consumeNotice, initNavToggle } from './auth.js';
 import { initTheme } from './theme.js';
 
 const form = document.querySelector('[data-auth-form]');
@@ -9,6 +9,7 @@ const isRegister = form.dataset.authForm === 'register';
 
 consumeNotice();
 initTheme();
+initNavToggle();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();

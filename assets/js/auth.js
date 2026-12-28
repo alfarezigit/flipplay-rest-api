@@ -95,7 +95,35 @@ export function bindLogoutButtons() {
   });
 }
 
+export function initNavToggle() {
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('.nav-actions');
+  if (!toggle || !nav || toggle.dataset.bound === 'true') return;
+
+  toggle.dataset.bound = 'true';
+  const closeMenu = () => {
+    nav.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Buka menu navigasi');
+  };
+
+  toggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+  });
+
+  nav.addEventListener('click', (event) => {
+    if (event.target.closest('a, button[data-logout]')) closeMenu();
+  });
+
+  window.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeMenu();
+  });
+}
+
 export function renderNavigation() {
+  initNavToggle();
   const nav = document.querySelector('[data-auth-nav]');
   if (!nav) return;
 

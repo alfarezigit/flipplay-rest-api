@@ -184,4 +184,77 @@ if (isCollectionUser()) {
   loadCollection();
 }
 
+const contactForm = document.querySelector('#contact-form');
+if (contactForm) {
+  const contactFeedback = document.querySelector('#contact-feedback');
+  const submitBtn = contactForm.querySelector('[type="submit"]');
+  const setContactError = (field, message) => {
+    const el = contactForm.querySelector(`[data-contact-error="${field}"]`);
+    if (el) el.textContent = message;
+  };
+
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    setContactError('name', '');
+    setContactError('email', '');
+    setContactError('message', '');
+    if (contactFeedback) contactFeedback.textContent = '';
+
+    const name = contactForm.elements.name.value.trim();
+    const email = contactForm.elements.email.value.trim();
+    const message = contactForm.elements.message.value.trim();
+    let valid = true;
+
+    if (!name) {
+      setContactError('name', 'Nama wajib diisi.');
+      valid = false;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setContactError('email', 'Masukkan alamat email yang valid.');
+      valid = false;
+    }
+    if (!message || message.length < 5) {
+      setContactError('message', 'Pesan minimal 5 karakter.');
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    const originalLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Mengirim pesan...';
+
+    const showWebNotification = (title, text) => {
+      document.querySelectorAll('.web-toast').forEach((el) => el.remove());
+      const toast = document.createElement('div');
+      toast.className = 'web-toast';
+      toast.setAttribute('role', 'status');
+      toast.setAttribute('aria-live', 'polite');
+      toast.innerHTML = `
+        <span class="web-toast-icon" aria-hidden="true">✓</span>
+        <div class="web-toast-copy">
+          <strong>${escapeHtml(title)}</strong>
+          <p>${escapeHtml(text)}</p>
+        </div>
+        <button class="web-toast-close" type="button" aria-label="Tutup notifikasi">×</button>
+      `;
+      const removeToast = () => toast.remove();
+      toast.querySelector('.web-toast-close')?.addEventListener('click', removeToast);
+      document.body.appendChild(toast);
+      window.setTimeout(removeToast, 4500);
+    };
+
+    window.setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+      contactForm.reset();
+      const successText = `Terima kasih, ${name}! Pesan Anda telah diterima.`;
+      if (contactFeedback) {
+        contactFeedback.textContent = successText;
+      }
+      showWebNotification('Pesan Berhasil Terkirim', successText);
+    }, 1500);
+  });
+}
+
 loadMedia();

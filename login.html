@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 <body>
-  <header class="site-header"><div class="container nav-row"><a class="brand" href="index.html"><span class="brand-mark">▶</span>Flip<em>Play</em></a><nav class="nav-actions"><a class="button button-outline" href="register.html">Buat akun</a><button class="button button-outline" type="button" data-theme-toggle></button></nav></div></header>
+  <header class="site-header"><div class="container nav-row"><a class="brand" href="index.html"><span class="brand-mark">▶</span>Flip<em>Play</em></a><button class="nav-toggle" type="button" data-nav-toggle aria-label="Buka menu navigasi" aria-expanded="false"><span></span><span></span><span></span></button><nav class="nav-actions"><a class="button button-outline" href="register.html">Buat akun</a><button class="button button-outline" type="button" data-theme-toggle></button></nav></div></header>
   <main class="container auth-wrap"><section class="form-panel login-panel">
     <a class="auth-close" href="index.html#koleksi" aria-label="Tutup login dan lanjutkan melihat media" title="Lanjutkan sebagai tamu">×</a>
     <p class="eyebrow">Selamat datang kembali</p><h1>Login FlipPlay</h1><p class="form-intro">Masuk untuk mengelola akun dan menikmati koleksi konten.</p>
@@ -20,7 +20,24 @@
     <p class="form-footnote">Belum punya akun? <a href="register.html">Daftar sekarang</a></p>
     <p class="form-footnote"><a href="index.html#koleksi">Lanjutkan melihat media tanpa login</a></p>
   </section></main>
-  <footer class="site-footer"><div class="container">FlipPlay · Pemrograman Web Modul 6 · UMM</div></footer>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="brand-mark">▶</span>Flip<em>Play</em></a>
+        <p>Platform katalog hiburan digital terpadu untuk film, serial, musik, dan podcast.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Navigasi</strong>
+        <a href="index.html">Beranda</a>
+        <a href="index.html#koleksi">Katalog</a>
+        <a href="register.html">Register</a>
+      </div>
+      <div class="footer-meta">
+        <strong>Praktikum Pemrograman Web</strong>
+        <span>Laboratorium Informatika UMM · 2026</span>
+      </div>
+    </div>
+  </footer>
   <script type="module" src="./assets/js/auth-page.js"></script>
 </body>
 </html>

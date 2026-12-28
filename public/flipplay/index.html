@@ -6,15 +6,16 @@
   <meta name="theme-color" content="#123b70">
   <meta name="description" content="Jelajahi film, serial, musik, dan podcast dari creator FlipPlay.">
   <title>FlipPlay — Jelajahi Konten</title>
-  <script type="module" crossorigin src="/flipplay/assets/index-BUtTjyF9.js"></script>
-  <link rel="modulepreload" crossorigin href="/flipplay/assets/theme-CDJfDhvG.js">
-  <link rel="modulepreload" crossorigin href="/flipplay/assets/cover-BMdZzodh.js">
-  <link rel="stylesheet" crossorigin href="/flipplay/assets/theme-DoxN3xcv.css">
+  <script type="module" crossorigin src="/flipplay/assets/index-wEdmnc5Q.js"></script>
+  <link rel="modulepreload" crossorigin href="/flipplay/assets/theme-BZXS-Mpb.js">
+  <link rel="modulepreload" crossorigin href="/flipplay/assets/cover-DV4vglHe.js">
+  <link rel="stylesheet" crossorigin href="/flipplay/assets/theme-DHmvmmVu.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-row">
       <a class="brand" href="index.html" aria-label="FlipPlay beranda"><span class="brand-mark">▶</span>Flip<em>Play</em></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-label="Buka menu navigasi" aria-expanded="false"><span></span><span></span><span></span></button>
       <nav class="nav-actions" data-auth-nav aria-label="Akun"></nav>
     </div>
   </header>
@@ -58,7 +59,42 @@
       <div id="my-collection-error" class="state-card" role="alert" hidden><h2>Koleksi tidak dapat dimuat</h2><p data-collection-error-message>Periksa koneksi ke API.</p><button id="retry-collection-btn" class="button button-primary" type="button" style="margin-top:16px">Coba lagi</button></div>
       <div id="my-collection-grid" class="media-grid" aria-live="polite"></div>
     </section>
+    <section class="container section contact-section" id="kontak">
+      <div class="contact-layout">
+        <div class="contact-copy">
+          <p class="eyebrow">HUBUNGI KAMI</p>
+          <h2>Punya masukan atau pertanyaan?</h2>
+          <p>Kirimkan pesan, saran fitur, atau laporan kendala seputar platform FlipPlay.</p>
+        </div>
+        <form id="contact-form" class="form-panel form-stack contact-form-card" novalidate>
+          <div class="form-field"><label for="contact-name">Nama</label><input class="form-control" id="contact-name" name="name" placeholder="Nama lengkap" required><span class="field-error" data-contact-error="name"></span></div>
+          <div class="form-field"><label for="contact-email">Email</label><input class="form-control" id="contact-email" name="email" type="email" placeholder="nama@email.com" required><span class="field-error" data-contact-error="email"></span></div>
+          <div class="form-field"><label for="contact-message">Pesan</label><textarea class="form-control" id="contact-message" name="message" rows="3" placeholder="Tulis pesan Anda..." required></textarea><span class="field-error" data-contact-error="message"></span></div>
+          <p class="collection-feedback" id="contact-feedback" role="status" aria-live="polite"></p>
+          <button class="button button-primary" type="submit">Kirim Pesan</button>
+        </form>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container">FlipPlay · Pemrograman Web Modul 6 · Laboratorium Informatika UMM<br>API: <a data-api-link href="#" target="_blank" rel="noopener noreferrer">Memuat URL API...</a></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html"><span class="brand-mark">▶</span>Flip<em>Play</em></a>
+        <p>Platform katalog hiburan digital terpadu untuk film, serial, musik, dan podcast.</p>
+      </div>
+      <div class="footer-links">
+        <strong>Navigasi</strong>
+        <a href="#koleksi">Katalog</a>
+        <a href="#kontak">Kontak</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </div>
+      <div class="footer-meta">
+        <strong>Praktikum Pemrograman Web</strong>
+        <span>Laboratorium Informatika UMM · 2026</span>
+        <span>API: <a data-api-link href="#" target="_blank" rel="noopener noreferrer">Memuat URL API...</a></span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

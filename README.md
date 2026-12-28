@@ -63,6 +63,12 @@ Proyek ini terdiri dari dua bagian utama yang terintegrasi:
 - **Fitur:** Pengaturan tampilan tema terang dan gelap yang tersimpan di browser (`localStorage`).
 - **Cara Penggunaan:** Klik tombol pengubah tema pada bilah navigasi di halaman mana saja.
 
+### F. Navigasi Responsif (Hamburger), Form Kontak & Notifikasi
+- **Fitur:** Tata letak responsif (desktop, tablet, mobile) dengan tombol **Hamburger Menu** pada layar kecil, footer 3 kolom di semua halaman, serta **Form Kontak** (`#kontak`) dengan validasi input, loading pengiriman (1,5 detik), dan notifikasi toast di dalam halaman.
+- **Cara Penggunaan:**
+  1. Pada layar mobile, klik ikon hamburger (`☰`) di pojok kanan atas untuk membuka atau menutup menu navigasi.
+  2. Gulir ke bagian **Hubungi Kami** di halaman utama (`index.html`), isi nama, email, dan pesan, lalu klik **Kirim Pesan** hingga notifikasi **Pesan Berhasil Terkirim** muncul.
+
 ---
 
 ## 3. Akun Demo (Seeder)
